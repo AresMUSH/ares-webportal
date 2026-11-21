@@ -14,7 +14,7 @@ npm install -g npm@12.2.3
 nvm install 22
 nvm use 22
 nvm alias default 22
-npm install -g ember-cli@5.12
+npm install -g ember-cli@6.6
 npm ci
 
 echo "NPM is updated. Please reboot your server and your game should automatically restart."
