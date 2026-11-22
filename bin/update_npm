@@ -10,7 +10,7 @@ rm -rf node_modules
 rm -rf tmp
 
 . ~/.nvm/nvm.sh
-npm install -g npm@12.2.3
+npm install -g npm
 nvm install 22
 nvm use 22
 nvm alias default 22
