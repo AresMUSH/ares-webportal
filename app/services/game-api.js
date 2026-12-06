@@ -87,7 +87,10 @@ export default Service.extend(AresConfig, {
       try {  
         let response = await fetch(this.serverUrl("request"), {
           method: "POST",
-          body: JSON.stringify(body)
+          body: JSON.stringify(body),
+          headers: {
+            "Content-Type": "application/json"
+          }
         });
 
         if (!response) {
