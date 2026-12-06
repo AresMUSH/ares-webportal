@@ -1,6 +1,6 @@
 import { get, computed } from '@ember/object';
 import Controller from '@ember/controller';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import AuthenticatedController from 'ares-webportal/mixins/authenticated-controller';
 import { action } from '@ember/object';
 import { removeObject } from 'ares-webportal/helpers/object-ext';

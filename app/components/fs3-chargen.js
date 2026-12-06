@@ -1,7 +1,7 @@
 import EmberObject, { computed } from '@ember/object';
 import { A } from '@ember/array';
 import Component from '@ember/component';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { action } from '@ember/object';
 import { pushObject } from 'ares-webportal/helpers/object-ext';
 

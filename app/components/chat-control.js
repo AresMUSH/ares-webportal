@@ -1,7 +1,7 @@
 import Component from '@ember/component';
 import { set, computed } from '@ember/object';
 import { observer } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { action } from '@ember/object';
 import { pushObject } from 'ares-webportal/helpers/object-ext';
 

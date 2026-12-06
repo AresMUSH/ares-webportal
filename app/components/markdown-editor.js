@@ -1,5 +1,5 @@
 import Component from '@ember/component';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { action, computed } from '@ember/object';
 import { reads } from '@ember/object/computed';
 import { tracked } from '@glimmer/tracking';

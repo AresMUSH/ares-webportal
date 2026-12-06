@@ -1,5 +1,5 @@
 import Base from 'ember-simple-auth/authenticators/base';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import Promise from 'rsvp';
 
 export default Base.extend({

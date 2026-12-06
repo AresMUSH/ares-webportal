@@ -1,7 +1,7 @@
 import { set } from '@ember/object';
 import Mixin from '@ember/object/mixin';
 import { localTime } from 'ares-webportal/helpers/local-time';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { pushObject, removeObject } from 'ares-webportal/helpers/object-ext';
 
 export default Mixin.create({

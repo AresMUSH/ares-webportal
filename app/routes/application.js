@@ -1,5 +1,5 @@
 import Route from '@ember/routing/route';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import AresConfig from 'ares-webportal/mixins/ares-config';
 
 export default Route.extend(AresConfig, {
