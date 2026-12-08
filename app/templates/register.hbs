@@ -22,10 +22,6 @@
         
           {{#if this.model.turnstile}}
           <TurnstileWidget @response={{this.turnstileResponse}} @onResetAvail={{this.setTurnstileReset}} @sitekey={{this.model.turnstile}} />
-
-          {{else if this.model.recaptcha}}
-          <GRecaptcha @onSuccess={{this.recaptchaResolved}} @onRender={{this.setRecaptchaRef}} @sitekey={{this.model.recaptcha}} />
-        
           {{/if}}
         </div>
         

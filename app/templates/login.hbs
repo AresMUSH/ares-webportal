@@ -34,5 +34,12 @@
           <LinkTo @route="tour">Tour the game</LinkTo> with a temporary one.
         </p>
         {{/if}}
+        
+        <div class="captcha-block">
+        
+          {{#if this.model.turnstile}}
+          <TurnstileWidget @response={{this.turnstileResponse}} @onResetAvail={{this.setTurnstileReset}} @sitekey={{this.model.turnstile}} />
+          {{/if}}
+        </div>
 
 {{outlet}}

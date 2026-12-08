@@ -3,7 +3,6 @@ import { service } from '@ember/service';
 import { action } from '@ember/object';
 
 export default Controller.extend({
-  recaptchaResponse: '',
   turnstileResponse: '',
   session: service(),
   flashMessages: service(),
@@ -11,7 +10,6 @@ export default Controller.extend({
   router: service(),
   
   resetOnExit: function() {
-    this.set('reCaptchaResponse', '');
     this.set('turnstileResponse', '');
   },
   
@@ -21,30 +19,14 @@ export default Controller.extend({
   },
   
   @action
-  setRecaptchaRef(element) {
-    this.set('recaptchaControl', element);
-  },
-  
-  
-  @action
-  recaptchaResolved(response) {
-    this.set('recaptchaResponse', response);
-  },
-  
-  @action
   tour() {
             
     this.gameApi.requestOne('tour', 
     { 
-      recaptcha: this.recaptchaResponse,
       turnstile: this.turnstileResponse
     }, null)
     .then((response) => {    
-      if (response.error) {   
-        if (this.recaptchaControl) {
-          this.set('recaptchaResponse', '');
-          this.recaptchaControl.reset();  
-        }
+      if (response.error) {           
         if (this.turnstileReset) { 
           this.set('turnstileResponse', '');
           this.turnstileReset();

@@ -48,7 +48,7 @@ export default Base.extend({
     
     authenticate(options) {
         let api = this.gameApi;
-        return api.requestOne('login', { name: options.name, password: options.password }, null)
+        return api.requestOne('login', { name: options.name, password: options.password, turnstile: options.turnstile }, null)
         .then((response) => {
           console.log("ALT DEBUG: Authenticated.");
             if (response.id) {

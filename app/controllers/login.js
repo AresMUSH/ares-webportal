@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 export default Controller.extend({
   name: '',
   password: '',
+  turnstileResponse: '',
   session: service(),
   flashMessages: service(),
   queryParams: [ 'redirect' ],
@@ -13,12 +14,17 @@ export default Controller.extend({
     this.set('name', '');
     this.set('password', '');
     this.set('confirmPassword', '');
-    this.set('reCaptchaResponse', '');
+    this.set('turnstileResponse', '');
+  },
+  
+  @action
+  setTurnstileReset(callback) {
+    this.set('turnstileReset', callback);
   },
     
   @action
   login() {
-    this.session.authenticate('authenticator:ares', { name: this.name, password: this.password})
+    this.session.authenticate('authenticator:ares', { name: this.name, password: this.password, turnstile: this.turnstileResponse })
     .then(() => {
                  
       if (this.get('model.error')) {
