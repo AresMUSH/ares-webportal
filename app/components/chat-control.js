@@ -85,7 +85,7 @@ export default Component.extend({
       else {
         let existingIds = this.channel.messages.map(m => m.id);
         let newMessages = response.channel.messages.filter(m => !existingIds.includes(m.id));
-        newMessages.forEach(m => pushObject(this.channel.messages.push, m, this.channel, messages));
+        newMessages.forEach(m => pushObject(this.channel.messages, m, this.channel, messages));
         this.set('channel.who', response.channel.who);
         this.set('channel.muted', false);    
         this.onScrollDown();          
