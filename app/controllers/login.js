@@ -8,6 +8,7 @@ export default Controller.extend({
   turnstileResponse: '',
   session: service(),
   flashMessages: service(),
+  router: service(),
   queryParams: [ 'redirect' ],
 
   resetOnExit: function() {
@@ -34,11 +35,12 @@ export default Controller.extend({
       this.set('name', '');
       this.set('password', '');
                  
-      let redirect = this.redirect;
-      if (!redirect) {
-        redirect = '/';
+      if (this.redirect) {
+        this.router.transitionTo(this.redirect);
       }
-      window.location.replace(redirect);
+      else {
+        this.router.transitionTo('home');
+      }
     });
   }
 });
