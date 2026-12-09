@@ -39,8 +39,12 @@ export default Component.extend({
   }),  
     
   didInsertElement() {
-    this.set('editor', $('#editor-area')[0]);
     this.set('toolbarVisible', this.cookies.markdownToolbarVisible() === "true");
+  },
+  
+  @action
+  setupEditor(element) {
+    this.set('editor', element);    
   },
   
   moveCursor(cursorPos) {

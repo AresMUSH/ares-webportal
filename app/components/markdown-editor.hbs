@@ -67,6 +67,7 @@
   </div>
 {{else}}
   <Textarea id="editor-area" 
+    {{did-insert this.setupEditor}}
     @value={{this.text}} 
     cols={{80}} 
     rows={{this.rows}} 
