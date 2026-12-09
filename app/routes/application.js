@@ -25,6 +25,10 @@ export default Route.extend(AresConfig, {
       self.gameApi.reportError(error);
     });
     
+    window.addEventListener("focus", function(event) {
+      self.favicon.changeFavicon(false);                    
+    });    
+    
   },
   async beforeModel() {
     await this.session.setup();
@@ -87,11 +91,7 @@ export default Route.extend(AresConfig, {
     let gameSocket = this.gameSocket;
     let self = this;
     gameSocket.checkSession(this.get('session.data.authenticated.id'));
-    
-    window.addEventListener("focus", function(event) {
-      self.favicon.changeFavicon(false);                    
-    });
-    
+        
     return this.loadModel();
   },
 
