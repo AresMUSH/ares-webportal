@@ -47,13 +47,17 @@ export default Service.extend(AresConfig, {
     
     reportError(error) {
       try {
-        if (error.message === 'TransitionAborted') {
+        const errorMessage = error?.message || "";
+        const ignoredErrors = [ /^TransitionAborted/, /^ResizeObserver loop/ ];
+        
+        if (ignoredErrors.some(regex => regex.test(errorMessage))) {
           return;
         }
+        
         this.set('errorHandlingInProgress', true);
-        this.set('lastErrorMessage', error.message);
+        this.set('lastErrorMessage', errorMessage);
         let err = new Error();
-        console.log(`${error.message} : ${err.stack}`);
+        console.log(`${errorMessage} : ${err.stack}`);
         this.router.transitionTo('error');
       } catch(ex) { 
           // Failsafe.  Do nothing.
