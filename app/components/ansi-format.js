@@ -1,11 +1,12 @@
 import Component from '@ember/component';
 import { computed } from '@ember/object';
 import { purify } from 'ares-webportal/helpers/purify';
+import { ansiFormat } from 'ares-webportal/helpers/ansi-format';
 
 export default Component.extend({
   tagName: 'span',
   
   ansiText: computed('text', function() {
-    return ansi_up.ansi_to_html(purify(this.text), { use_classes: true });
+    return ansiFormat(this.text);
   })
 });

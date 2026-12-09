@@ -1,4 +1,7 @@
 import Component from '@ember/component';
+import { edit } from 'ace-builds';
+import 'ace-builds/src-noconflict/theme-cobalt';
+import 'ace-builds/src-noconflict/mode-yaml';
 
 export default Component.extend({
     mode: 'yaml',  // Can also be html_ruby, plain_text or markdown
@@ -15,13 +18,13 @@ export default Component.extend({
     
     didInsertElement: function() {
         this._super(...arguments);
-        var editor = ace.edit(this.editorId);
+        var editor = edit(this.editorId);
         editor.setTheme("ace/theme/cobalt");
         editor.setOption("minLines", this.lines);
-        
         editor.setOption("maxLines", 30);
         
-        editor.getSession().setMode(`ace/mode/${this.mode}`);
+        editor.session.setUseWorker(false);
+        editor.session.setMode(`ace/mode/${this.mode}`);
         editor.$blockScrolling = Infinity;
         let self = this;
         

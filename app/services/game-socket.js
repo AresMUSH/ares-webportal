@@ -1,5 +1,6 @@
 import Service from '@ember/service';
 import { service } from '@ember/service';
+import { ansiFormat } from 'ares-webportal/helpers/ansi-format';
 import AresConfig from 'ares-webportal/mixins/ares-config';
 
 export default Service.extend(AresConfig, {
@@ -259,7 +260,7 @@ export default Service.extend(AresConfig, {
             }
             
             if (notify) {
-                var formatted_msg = ansi_up.ansi_to_html(data.args.message, { use_classes: true });
+                var formatted_msg = ansiFormat(data.args.message);
               this.notify(formatted_msg);
             }
         }

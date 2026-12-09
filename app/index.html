@@ -16,16 +16,12 @@
     <link integrity="" rel="stylesheet" href="{{rootURL}}assets/vendor.css">
 
     
-    <link rel="shortcut icon" href="/game/uploads/theme_images/favicon.ico" id="favicon">
+    <link rel="shortcut icon" href="{{rootURL}}game/uploads/theme_images/favicon.ico" id="favicon">
 
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/alertifyjs/1.10.0/css/alertify.min.css"/>
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/alertifyjs/1.10.0/css/themes/default.min.css"/>
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/alertifyjs/1.10.0/css/themes/semantic.min.css"/>
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/alertifyjs/1.10.0/css/themes/bootstrap.min.css"/>
-
-    <link integrity="" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hint.css/2.6.0/hint.min.css">
-
-    <link href="/fontawesome/css/all.css" rel="stylesheet">
+    <!-- Used to position tooltips -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hint.css/2.6.0/hint.min.css" integrity="sha384-hOfCp4a7uim7S+5I8kQsumeyxeq91snj/ZHRN5hF7ACnIzwsYBb3IvyYhmNXf9SL" crossorigin="anonymous">
+    
+    <script src="https://kit.fontawesome.com/3a6f5511d3.js" crossorigin="anonymous"></script>
 
     <link integrity="" rel="stylesheet" href="{{rootURL}}assets/ares-webportal.css">
 
@@ -36,18 +32,17 @@
     {{content-for "body"}}
     
     <!-- Important!  Config must be first. -->
-    <script src="/game/scripts/aresconfig.js"></script>
+    <script src="{{rootURL}}game/scripts/aresconfig.js"></script>
     
     <script src="{{rootURL}}assets/vendor.js"></script>
     <script src="{{rootURL}}assets/ares-webportal.js"></script>
-    <script src="/scripts/ansi_up.js"></script>
-    <script src="/scripts/alertify.min.js"></script>
-    <script src="/scripts/aresweb_version.js"></script>
-    <script src="//ajaxorg.github.io/ace-builds/src-min-noconflict/ace.js" type="text/javascript" charset="utf-8"></script>
+    <script src="{{rootURL}}scripts/aresweb_version.js"></script>
+
+
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
 
 
-    <link integrity="" rel="stylesheet" href="/game/styles/ares.css">
+    <link integrity="" rel="stylesheet" href="{{rootURL}}game/styles/ares.css">
 
 
     {{content-for "body-footer"}}
