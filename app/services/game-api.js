@@ -9,6 +9,7 @@ export default Service.extend(AresConfig, {
     router: service(),
   
     errorHandlingInProgress: false,
+    lastErrorMessage: '',
     
     portalUrl() {
       var base;
@@ -50,9 +51,10 @@ export default Service.extend(AresConfig, {
           return;
         }
         this.set('errorHandlingInProgress', true);
+        this.set('lastErrorMessage', error.message);
         let err = new Error();
         console.log(`${error.message} : ${err.stack}`);
-        this.router.transitionTo('error', { queryParams: { message: error.message } });
+        this.router.transitionTo('error');
       } catch(ex) { 
           // Failsafe.  Do nothing.
       }
