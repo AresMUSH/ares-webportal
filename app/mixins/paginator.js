@@ -7,7 +7,7 @@ export default Mixin.create({
     
     currentPageItems: computed('allItems', 'page', function() {
         let current_page = this.page;
-        if (!current_page || current_page < 0 || current_page > this.numPages) {
+        if (!current_page || current_page < 0 || current_page > this.numPages()) {
             current_page = 1;
         }
         let per_page = this.perPage;

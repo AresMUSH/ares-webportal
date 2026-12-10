@@ -1,7 +1,7 @@
 import Controller from '@ember/controller';
 import { set } from '@ember/object';
 import { computed } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { action } from '@ember/object';
 import ConfirmAction from 'ares-webportal/mixins/confirm-action';
 import { pushObject, removeObject } from 'ares-webportal/helpers/object-ext';

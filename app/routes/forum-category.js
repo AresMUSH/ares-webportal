@@ -1,5 +1,5 @@
 import Route from '@ember/routing/route';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import DefaultRoute from 'ares-webportal/mixins/default-route';
 import { TrackedArray } from 'tracked-built-ins';
 import { action } from '@ember/object';

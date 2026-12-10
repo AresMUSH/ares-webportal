@@ -1,6 +1,6 @@
 import EmberObject from '@ember/object';
 import Service from '@ember/service';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import AresConfig from 'ares-webportal/mixins/ares-config';
 
 export default Service.extend(AresConfig, {
@@ -9,11 +9,12 @@ export default Service.extend(AresConfig, {
     router: service(),
   
     errorHandlingInProgress: false,
+    lastErrorMessage: '',
     
     portalUrl() {
       var base;
       let protocol = this.httpsEnabled ? 'https' : 'http';
-      if (`${this.port}` === '80') {
+      if (`${this.webPortalPort}` === '80') {
         base = `${protocol}://${this.mushHost}`;
       }
       else {
@@ -46,13 +47,18 @@ export default Service.extend(AresConfig, {
     
     reportError(error) {
       try {
-        if (error.message === 'TransitionAborted') {
+        const errorMessage = error?.message || "";
+        const ignoredErrors = [ /^TransitionAborted/, /^ResizeObserver loop/ ];
+        
+        if (ignoredErrors.some(regex => regex.test(errorMessage))) {
           return;
         }
+        
         this.set('errorHandlingInProgress', true);
+        this.set('lastErrorMessage', errorMessage);
         let err = new Error();
-        console.log(`${error.message} : ${err.stack}`);
-        this.router.transitionTo('error', { queryParams: { message: error.message } });
+        console.log(`${errorMessage} : ${err.stack}`);
+        this.router.transitionTo('error');
       } catch(ex) { 
           // Failsafe.  Do nothing.
       }
@@ -87,7 +93,10 @@ export default Service.extend(AresConfig, {
       try {  
         let response = await fetch(this.serverUrl("request"), {
           method: "POST",
-          body: JSON.stringify(body)
+          body: JSON.stringify(body),
+          headers: {
+            "Content-Type": "application/json"
+          }
         });
 
         if (!response) {

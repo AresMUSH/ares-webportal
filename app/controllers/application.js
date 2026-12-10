@@ -1,5 +1,5 @@
 import Controller from '@ember/controller';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { computed, action } from '@ember/object';
 import { reads } from '@ember/object/computed';
 import AuthenticatedController from 'ares-webportal/mixins/authenticated-controller';
@@ -8,15 +8,14 @@ import AresConfig from 'ares-webportal/mixins/ares-config';
 
 export default Controller.extend(AuthenticatedController, AvailableRoutes, AresConfig, {
     session: service(),
+    router: service(),
     gameSocket: service(),
     gameApi: service(),
     hideSidebar: false,
     refreshSidebar: false,
     showAltSelection: false,
 
-    currentRoute: computed(function() {
-        return window.location;
-    }),    
+    currentRoute: reads('router.currentURL'),
     
     portalVersion: computed(function() {
       return aresweb_version;

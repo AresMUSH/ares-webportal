@@ -1,6 +1,6 @@
 import Route from '@ember/routing/route';
 import AuthenticatedRoute from 'ares-webportal/mixins/authenticated-route';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default Route.extend(AuthenticatedRoute, {
     gameApi: service(),

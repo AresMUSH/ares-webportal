@@ -1,24 +1,31 @@
 import Controller from '@ember/controller';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { action } from '@ember/object';
 
 export default Controller.extend({
   name: '',
   password: '',
+  turnstileResponse: '',
   session: service(),
   flashMessages: service(),
+  router: service(),
   queryParams: [ 'redirect' ],
 
   resetOnExit: function() {
     this.set('name', '');
     this.set('password', '');
     this.set('confirmPassword', '');
-    this.set('reCaptchaResponse', '');
+    this.set('turnstileResponse', '');
+  },
+  
+  @action
+  setTurnstileReset(callback) {
+    this.set('turnstileReset', callback);
   },
     
   @action
   login() {
-    this.session.authenticate('authenticator:ares', { name: this.name, password: this.password})
+    this.session.authenticate('authenticator:ares', { name: this.name, password: this.password, turnstile: this.turnstileResponse })
     .then(() => {
                  
       if (this.get('model.error')) {
@@ -28,11 +35,12 @@ export default Controller.extend({
       this.set('name', '');
       this.set('password', '');
                  
-      let redirect = this.redirect;
-      if (!redirect) {
-        redirect = '/';
+      if (this.redirect) {
+        this.router.transitionTo(this.redirect);
       }
-      window.location.replace(redirect);
+      else {
+        this.router.transitionTo('home');
+      }
     });
   }
 });

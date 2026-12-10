@@ -1,6 +1,6 @@
 import Controller from '@ember/controller';
 import dayjs from 'dayjs';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { action } from '@ember/object';
 
 export default Controller.extend({

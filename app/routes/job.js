@@ -1,6 +1,6 @@
 import EmberObject from '@ember/object';
 import Route from '@ember/routing/route';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import DefaultRoute from 'ares-webportal/mixins/default-route';
 import RSVP from 'rsvp';
 import { action } from '@ember/object';

@@ -1,5 +1,5 @@
 import Route from '@ember/routing/route';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import AresConfig from 'ares-webportal/mixins/ares-config';
 
 export default Route.extend(AresConfig, {
@@ -24,6 +24,10 @@ export default Route.extend(AresConfig, {
     window.addEventListener("error", function(error) {
       self.gameApi.reportError(error);
     });
+    
+    window.addEventListener("focus", function(event) {
+      self.favicon.changeFavicon(false);                    
+    });    
     
   },
   async beforeModel() {
@@ -87,11 +91,7 @@ export default Route.extend(AresConfig, {
     let gameSocket = this.gameSocket;
     let self = this;
     gameSocket.checkSession(this.get('session.data.authenticated.id'));
-    
-    window.addEventListener("focus", function(event) {
-      self.favicon.changeFavicon(false);                    
-    });
-    
+        
     return this.loadModel();
   },
 

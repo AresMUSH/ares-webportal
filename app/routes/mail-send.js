@@ -2,7 +2,7 @@ import EmberObject from '@ember/object';
 import Route from '@ember/routing/route';
 import AuthenticatedRoute from 'ares-webportal/mixins/authenticated-route';
 import RSVP from 'rsvp';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default Route.extend(AuthenticatedRoute, {
   gameApi: service(),

@@ -1,7 +1,7 @@
 import Controller from '@ember/controller';
 import AuthenticatedController from 'ares-webportal/mixins/authenticated-controller';
 import ConfirmAction from 'ares-webportal/mixins/confirm-action';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 import { action } from '@ember/object';
 
 export default Controller.extend(AuthenticatedController, ConfirmAction, {
