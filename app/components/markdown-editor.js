@@ -33,6 +33,7 @@ export default Component.extend({
   linkText: '',
   linkUrl: '',
   toolbarVisible: true,
+  previewHtml: false,
   
   height: computed('rows', function() {
     return (this.rows < 10) ? "250px" : "500px";
@@ -83,7 +84,7 @@ export default Component.extend({
     }
     let api = this.gameApi;
       
-    api.requestOne('markdownPreview', { text: this.text || "" })
+    api.requestOne('markdownPreview', { text: this.text || "", previewHtml: this.previewHtml })
     .then( (response) => {
       if (response.error) {
         return;
