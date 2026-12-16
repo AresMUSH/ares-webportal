@@ -12,8 +12,8 @@
                     <button class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
           
                     Welcome {{this.currentUser.name}}
-                    {{#if this.model.notification_count}}
-                        <span class="badge rounded-pill bg-primary" id="notificationBadge"><i class="fa fa-bell" aria-label="New Notifications"></i> {{this.model.notification_count}}</span>
+                    {{#if this.currentUser.notification_count}}
+                        <span class="badge rounded-pill bg-primary" id="notificationBadge"><i class="fa fa-bell" aria-label="New Notifications"></i> {{this.currentUser.notification_count}}</span>
                     {{/if}}
                     </button>
                     <ul class="dropdown-menu">
@@ -23,7 +23,7 @@
                       <li><LinkTo class="dropdown-item" @route="jobs">{{#if this.model.jobs_admin}}Jobs{{else}}Requests{{/if}}</LinkTo></li>
                       <li><LinkTo class="dropdown-item" @route="account">Account</LinkTo></li>
 
-                      {{#if this.model.alts}}
+                      {{#if this.currentUser.alts}}
                           <li><a class="dropdown-item" href="#" {{on 'click' (fn this.setAltSelectionVisible true)}}>Switch Alt</a></li>
                       {{/if}} 
 
@@ -92,7 +92,7 @@
 <BsModalSimple @title="Select Alt" @submitTitle="Done" @size={{null}} @fade={{true}} @closeTitle="Cancel" @open={{this.showAltSelection}}  @onHide={{fn this.setAltSelectionVisible false}} @onSubmit={{fn this.setAltSelectionVisible false}}>
 
   <table class="alts-switcher">
-    {{#each this.model.alts as |alt|}}
+    {{#each this.currentUser.alts as |alt|}}
       {{#if (not (eq alt.name this.currentUser.name)) }}
         <tr><td>
         <CharIconInline @char={{alt}} @hideLink="true" />

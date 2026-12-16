@@ -39,7 +39,7 @@ export default Controller.extend(AuthenticatedController, AvailableRoutes, AresC
     }),
 
 
-    topNavbar: computed('model.top_navbar', function() {
+    topNavbar: computed('model.top_navbar', 'currentUser', function() {
       let config = this.get('model.top_navbar');
       let nav = [];
       let availableRoutes = this.availableRoutes();
@@ -127,7 +127,7 @@ export default Controller.extend(AuthenticatedController, AvailableRoutes, AresC
       this.session.authenticate('authenticator:ares', { name: alt, password: 'ALT' })
        .then(() => {
          console.log("ALT DEBUG: Reloading.");
-         this.send("reloadModel");
+         this.send("reloadAllModels");
        });
     }    
     

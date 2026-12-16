@@ -30,10 +30,12 @@ export default Base.extend({
           .then((response) => {
             console.log("ALT DEBUG: Got token response back");
               if (response.token) {
-                  this.set('data', response);
                   console.log(`ALT DEBUG: Token checked: ${data.name}`);
                   this.gameSocket.sessionStarted(data.id);
-                  return Promise.resolve(data);
+                  
+      
+                  
+                  return Promise.resolve(response);
               }
               console.log(`Error checking token: ${response.error}`);
               this.session.invalidate();
