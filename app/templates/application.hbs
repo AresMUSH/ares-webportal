@@ -20,15 +20,15 @@
                   <div class="float-end user-bar">
                    {{#if this.isAuthenticated}}
                        <p>Welcome, {{this.currentUser.name}}. 
-                        {{#if this.model.alts}}
+                        {{#if this.currentUser.alts}}
                          <TooltipButton @onClick={{(fn this.setAltSelectionVisible true)}} @icon="fa fa-caret-down" @message="Switch Alt" @position="left" />
                          {{/if}}
                        </p>
                        
                        <p>
                            <LinkTo @route="notifications">
-                               <span class="badge rounded-pill bg-primary notification-bell {{if (gt this.model.notification_count 0) 'active' ''}}"><i class="fa fa-bell" aria-label='Unread Notifications'></i>
-                               <span id="notificationBadge">{{this.model.notification_count}}</span>
+                               <span class="badge rounded-pill bg-primary notification-bell {{if (gt this.currentUser.notification_count 0) 'active' ''}}"><i class="fa fa-bell" aria-label='Unread Notifications'></i>
+                               <span id="notificationBadge">{{this.currentUser.notification_count}}</span>
                                </span>
                            </LinkTo> 
                             |
@@ -115,7 +115,7 @@
 <BsModalSimple @title="Select Alt" @submitTitle="Done" @size={{null}} @fade={{true}} @closeTitle="Cancel" @open={{this.showAltSelection}}  @onHide={{fn this.setAltSelectionVisible false}} @onSubmit={{this.switchAlt}}>
 
   <table class="alts-switcher">
-    {{#each this.model.alts as |alt|}}
+    {{#each this.currentUser.alts as |alt|}}
       {{#if (not (eq alt.name this.currentUser.name)) }}
         <tr><td>
         <CharIconInline @char={{alt}} @hideLink="true" />

@@ -18,19 +18,29 @@
 
 
 {{#if this.model.area}}
-<h3>Located In</h3>
+<h2>Located In</h2>
 
 <LinkTo @route="area" @model={{this.model.area.id}}>{{this.model.area.full_name}}</LinkTo>
 {{/if}}
 
 {{#if this.model.owners}}
-<h3>Owners</h3>
+<h2>Owners</h2>
   {{#each this.model.owners as |owner|}}
     <CharIconInline @char={{owner}} />
   {{/each}}
 {{/if}}
 
+{{#if this.model.show_exits}}
+<h2>Leads To</h2>
 
+<ul>
+  {{#each this.model.destinations as |dest|}}
+  <li><LinkTo @route="location" @model={{dest.id}}>{{dest.name}}</LinkTo></li>
+  {{/each}}
+</ul>
+{{/if}}
+
+{{#if this.model.descs.details}}
 <h2>Details</h2>
 
 {{#each this.model.descs.details as |detail|}}
@@ -38,6 +48,7 @@
 
 <AnsiFormat @text={{detail.desc}} />
 {{/each}}
+{{/if}}
 
 {{#if this.model.tags}}
   <b>Tags:</b>  
