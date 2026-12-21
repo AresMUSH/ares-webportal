@@ -1,1 +1,1 @@
-var aresweb_version = "3.1.0";
+var aresweb_version = "3.2.0";
